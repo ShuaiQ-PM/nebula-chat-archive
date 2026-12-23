@@ -126,9 +126,9 @@ function showAuth(){
  const auth=state.auth;
  const mode=auth?.mode||'generate';
  modalState={type:'auth',mode,keys:{generate:mode==='generate'?(auth?.key||''):'',existing:mode==='existing'?(auth?.key||''):''},generating:false};
- showDialog(auth?'自建应用版 · 授权配置':'授权会话存档（自建应用版）',`<div class="auth-help">请先在企业微信管理后台开通会话内容存档，设置开启范围。完成下方配置后，即可同步官方已开通成员。</div>
+ showDialog(auth?'自建应用版 · 授权配置':'授权会话存档（自建应用版）',`
  <div class="form-section"><span class="section-num">1</span> 填写企业微信会话存档信息</div><div class="fields">
- <div class="field"><label class="required" for="archive-secret">会话存档 Secret</label><div class="field-main"><div class="input-row"><input type="password" id="archive-secret" class="control" placeholder="请输入会话存档 Secret" value="${esc(auth?.secret||'')}"><button class="btn" id="toggle-secret" onclick="toggleSecret()">显示</button></div><div class="hint">企业微信管理后台 → 管理工具 → 会话内容存档 → Secret</div></div></div></div>
+ <div class="field"><label class="required" for="archive-secret">会话存档 Secret</label><div class="field-main"><div class="input-row"><input type="password" id="archive-secret" class="control" placeholder="请输入会话存档 Secret" value="${esc(auth?.secret||'')}"><button class="btn" id="toggle-secret" onclick="toggleSecret()">显示</button></div></div></div></div>
  <hr class="divider"><div class="form-section"><span class="section-num">2</span> 在企业微信后台配置可信 IP 与消息加密公钥</div><div class="fields">
  <div class="field"><label for="trusted-ips">可信 IP</label><div class="field-main"><div id="trusted-ips" class="trusted-ip-list">${trustedIPs.map(ip=>`<div class="trusted-ip-item"><span>${ip}</span><button class="copy-ip" title="复制" aria-label="复制 ${ip}" onclick="copyText('${ip}','IP 已复制')"><span class="copy-icon" aria-hidden="true"></span></button></div>`).join('')}</div><div class="hint">请将以上 <strong class="ip-required">3 个 IP 均添加</strong> 至企业微信会话内容存档的可信 IP 设置。</div></div></div>
  <div class="field"><div class="label required">消息加密公钥</div><div class="field-main">
