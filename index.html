@@ -11,6 +11,7 @@
 .trusted-ip-list{border:1px solid #d9d9d9;border-radius:6px;background:#f8f8f8;padding:3px 10px}.trusted-ip-item{display:flex;align-items:center;justify-content:space-between;gap:8px;height:28px;font-variant-numeric:tabular-nums;color:#555}.copy-ip{border:0;background:transparent;color:var(--primary);width:26px;height:25px;display:grid;place-items:center;border-radius:4px}.copy-ip:hover{background:#e6f0ff}.copy-icon{width:11px;height:12px;position:relative;border:1.5px solid currentColor;border-radius:2px;transform:translate(2px,2px);background:#f8f8f8}.copy-icon:before{content:"";position:absolute;width:9px;height:10px;left:-5px;top:-5px;border:1.5px solid currentColor;border-right:0;border-bottom:0;border-radius:2px}.ip-required{font-weight:600;color:#4b6077}.key-mode{display:flex;align-items:center;flex-wrap:wrap;gap:10px 24px;margin:2px 0 4px}.key-mode label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}.key-mode input{accent-color:var(--primary);margin:0;width:15px;height:15px}.key-mode-hint{margin:3px 0 10px;color:#777}.existing-key{min-height:106px;height:auto;padding:9px 11px;line-height:1.6;resize:vertical;font-family:var(--font);max-width:100%}
 
 .modal.add-seats{width:min(535px,100%)}.modal.add-seats .modal-header{border-bottom:0;padding:21px 22px 8px}.modal.add-seats .modal-body{padding:10px 22px 19px}.modal.add-seats .modal-footer{border-top:0;padding:8px 22px 19px}.add-fields{display:grid;gap:25px}.add-fields .field{grid-template-columns:128px minmax(0,1fr);column-gap:12px;align-items:start}.add-fields .field>label,.add-fields .field>.label{text-align:left;padding-top:7px}.quantity-input{width:90px}.date-options{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;min-height:34px}.date-options label{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;cursor:pointer}.date-options input{accent-color:var(--primary);width:15px;height:15px;margin:0}.date-control{margin-top:7px;width:165px}.add-fields .hint{font-size:13px}.add-fields .error-text:empty{display:none}.page-arrow:not(:disabled){cursor:pointer;color:#555}.page-arrow:not(:disabled):hover{border-color:var(--primary);color:var(--primary)}.countline{flex-wrap:wrap}.filters .filter{flex:0 1 345px}@media(max-width:540px){.add-fields{gap:18px}.add-fields .field{display:block}.add-fields .field>label,.add-fields .field>.label{padding-top:0}.modal.add-seats .modal-body{padding:10px 15px 16px}.filters .filter{flex:1 0 100%}}
+.private-key-input{display:flex;align-items:flex-start;gap:8px}.private-key-input textarea{flex:1;min-width:0}.private-key-masked:not(:placeholder-shown){-webkit-text-security:disc}
 </style>
 </head>
 <body>
@@ -137,8 +138,10 @@ function showAuth(){
  <div id="generated-key-panel"><div class="keybox" id="public-key-box"><span class="muted">点击下方按钮，由星云有客生成消息加密公钥。</span></div><div class="key-actions"><button class="btn small" id="generate-key" onclick="generateKey()">生成公钥</button><button class="btn small" id="copy-key" onclick="copyKey()" disabled>复制公钥</button></div><div class="hint">将公钥填写至企业微信后台的消息加密公钥设置，保存后获取版本号。</div></div>
  <div id="existing-key-panel" class="is-hidden"><textarea id="existing-key" class="control existing-key" rows="4" aria-label="已有消息加密公钥" placeholder="请粘贴企业微信后台已配置的完整消息加密公钥" oninput="setExistingKey(this.value)">${esc(modalState.keys.existing)}</textarea><div class="hint">请从企业微信会话内容存档的消息加密公钥设置中复制当前公钥，并填写对应版本号。</div></div>
  </div></div>
+ <div class="field is-hidden" id="private-key-field"><label class="required" for="existing-private-key">消息解密私钥</label><div class="field-main"><div class="private-key-input"><textarea id="existing-private-key" class="control existing-key private-key-masked" rows="4" aria-required="true" placeholder="请粘贴完整消息解密私钥" spellcheck="false" autocomplete="off" oninput="resetKeyConfirmation(false)"></textarea><button type="button" class="btn" id="toggle-private-key" aria-pressed="false" onclick="togglePrivateKey()">显示</button></div><div class="hint">请填写与上述消息加密公钥配对的私钥。</div></div></div>
  <div class="field"><label class="required" for="key-version">公钥版本号</label><div class="field-main"><input class="control" id="key-version" type="number" min="1" step="1" placeholder="请输入企微后台显示的公钥版本号" value="${esc(auth?.keyVersion||'')}"><div class="hint">需与企业微信后台当前配置的公钥版本号一致。</div></div></div>
  <div class="field"><div></div><div class="field-main"><label class="input-row" style="align-items:center"><input type="checkbox" class="checkbox" id="configured" ${auth?'checked':''}> 已在企业微信后台完成上述配置</label><div id="auth-error" class="error-text" aria-live="polite"></div></div></div></div>`, `${cancel}<button class="btn primary" id="save-auth" onclick="saveAuth()">${auth?'保存配置':'验证并授权'}</button>`,'wide');
+ $('#existing-private-key').value=mode==='existing'?(auth?.privateKey||''):'';
  updateKeyMode();
 }
 function resetKeyConfirmation(clearVersion=true){
@@ -160,6 +163,7 @@ function updateKeyMode(){
  const existing=modalState.mode==='existing';
  $('#generated-key-panel').classList.toggle('is-hidden',existing);
  $('#existing-key-panel').classList.toggle('is-hidden',!existing);
+ $('#private-key-field').classList.toggle('is-hidden',!existing);
  updateKey();
 }
 function updateKey(){
@@ -189,16 +193,24 @@ async function generateKey(){
   if(modalState===current){current.generating=false;updateKey()}
  }
 }
+function togglePrivateKey(){
+ const input=$('#existing-private-key'),button=$('#toggle-private-key');
+ const visible=input.classList.toggle('private-key-masked')===false;
+ button.textContent=visible?'隐藏':'显示';
+ button.setAttribute('aria-pressed',String(visible));
+}
 function toggleSecret(){const el=$('#archive-secret');el.type=el.type==='password'?'text':'password';$('#toggle-secret').textContent=el.type==='password'?'显示':'隐藏'}
 async function copyText(value,message='已复制'){try{await navigator.clipboard.writeText(value);toast(message)}catch{const area=document.createElement('textarea');area.value=value;area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.select();const copied=document.execCommand('copy');area.remove();toast(copied?message:'复制失败，请手动复制',!copied)}}
 function copyKey(){if(modalState?.keys.generate)copyText(modalState.keys.generate,'公钥已复制')}
 function saveAuth(){
  const {mode,keys,generating}=modalState;
  const secret=$('#archive-secret').value.trim(),keyVersion=$('#key-version').value.trim(),key=keys[mode].trim();
+ const privateKey=mode==='existing'?$('#existing-private-key').value.trim():'';
  let error='';
  if(!secret)error='请填写会话存档 Secret。';
  else if(mode==='generate'&&generating)error='请等待公钥生成完成。';
  else if(!key)error=mode==='existing'?'请粘贴企业微信后台已配置的消息加密公钥。':'请先生成消息加密公钥。';
+ else if(mode==='existing'&&!privateKey)error='请粘贴与消息加密公钥配对的消息解密私钥。';
  else if(!/^[1-9]\d*$/.test(keyVersion))error='请输入企微后台显示的有效公钥版本号。';
  else if(!$('#configured').checked)error='请确认已在企业微信后台完成配置。';
  if(error){$('#auth-error').textContent=error;return}
@@ -206,7 +218,7 @@ function saveAuth(){
  $('#auth-error').textContent='';$('#save-auth').disabled=true;$('#save-auth').textContent='验证中…';
  dialog.querySelectorAll('.modal-body input,.modal-body textarea,.modal-body button').forEach(control=>control.disabled=true);
  // Mock validation: the prototype does not contact the WeCom API.
- setTimeout(()=>{if(modalState!==previous)return;state.auth={secret,key,keyVersion,mode};closeDialog();render();toast('授权成功，官方成员已同步')},650);
+ setTimeout(()=>{if(modalState!==previous)return;state.auth={secret,key,privateKey,keyVersion,mode};closeDialog();render();toast('授权成功，官方成员已同步')},650);
 }
 function memberPicker(){return `<div class="picker-head"><input class="control" id="member-query" placeholder="搜索成员姓名 / UserID" oninput="renderPicker()"><button class="link" onclick="syncMembers()">同步成员</button></div><div class="picker-list" id="picker-list"></div>`}
 function renderPicker(){const current=modalState;if(!current||current.type!=='rebind')return;const q=$('#member-query').value.trim().toLowerCase();const result=active().members.filter(m=>!q||m.name.toLowerCase().includes(q)||m.id.toLowerCase().includes(q)||m.dept.toLowerCase().includes(q));$('#picker-list').innerHTML=result.length?result.map(m=>{const linked=active().seats.find(s=>s.memberId===m.id);const currentMember=linked?.id===current.seatId;const disabled=!m.official||Boolean(linked);return `<label class="picker-row ${disabled?'disabled':''}"><input type="radio" name="member" ${current.members.has(m.id)?'checked':''} ${disabled?'disabled':''} onchange="pickMember('${m.id}',this.checked)">${avatar(m)}<span class="person"><div class="name">${esc(m.name)}</div><div class="member-meta">${esc(m.dept)} · ${esc(m.id)}</div></span><span class="tag ${m.official?'green':''}">${m.official?'官方已开通':'官方未开通'}</span>${linked?`<span class="tag">${currentMember?'当前关联':'已关联'}</span>`:''}</label>`}).join(''):'<div style="text-align:center;color:#999;padding:32px">暂无匹配成员</div>';updateMemberCount()}
