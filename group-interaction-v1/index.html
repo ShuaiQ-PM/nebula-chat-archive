@@ -621,6 +621,60 @@ svg[data-fixed-trend] line,svg[data-fixed-trend] polyline,svg[data-fixed-trend] 
  .qn-chooser .qn-license{font-size:12px}
  .qn-chooser .modalfoot button:not(.link){min-width:54px}
 }
+</style><style>.gi-library{display:grid;grid-template-columns:218px minmax(0,1fr);gap:20px;align-items:start}
+.gi-topic-groups.panel{padding:16px 10px}
+.gi-topic-groups .gi-head{padding:0 8px;gap:4px;margin-bottom:12px}
+.gi-topic-groups .gi-head h3{font-size:15px}
+.gi-topic-groups .link{padding:0;font-size:13px;border:0;min-height:26px}
+.gi-topic-group{display:flex;align-items:center;border-radius:7px;margin:4px 0;gap:2px}
+.gi-topic-group button{border:0;background:transparent;box-shadow:none;min-width:0;display:flex;align-items:center;padding:9px 10px;font-size:14px;gap:6px}
+.gi-topic-group button:first-child{flex:1;justify-content:space-between}
+.gi-topic-group span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gi-topic-group small{font-size:12px;color:var(--muted)}
+.gi-topic-group .gi-group-edit{padding:7px 9px;color:var(--muted)}
+.gi-group-edit svg{width:15px;height:15px}
+.gi-topic-group:hover{background:var(--ca-hover)}
+.gi-topic-group.selected{background:var(--soft)}
+.gi-topic-group.selected button,.gi-topic-group.selected small,.gi-topic-group .gi-group-edit:hover{color:var(--accent)}
+.gi-topic-content{min-width:0}
+.gi-topic-content .gi-table td:first-child b{max-width:220px;font-weight:550}
+.gi-topic-content .gi-table td:nth-child(2){white-space:normal;max-width:135px;overflow-wrap:anywhere}
+.gi-topic-content .gi-table td:nth-child(3){color:#515d70;letter-spacing:.35px}
+.gi-topic-content .gi-table .ix-switch{vertical-align:middle;width:36px;height:20px;min-height:20px}
+.gi-topic-content .ix-switch:after{height:16px;width:16px;top:2px;left:2px}
+.gi-topic-content .ix-switch.on:after{left:18px}
+.gi-topic-content .gi-result h3{overflow-wrap:anywhere}
+.gi-topic-form .gi-field>span:first-child{width:84px}
+.gi-tag-input{flex:1;min-width:0;display:flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:8px;padding-left:12px}
+.gi-tag-input:focus-within{border-color:var(--accent)}
+.gi-tag-input span{font-size:16px;color:var(--accent)}
+.gi-tag-input input{flex:1;min-width:0;border:0;outline:0;box-shadow:none;padding-left:4px}
+@media(max-width:1120px){
+ .gi-library{grid-template-columns:185px minmax(0,1fr);gap:14px}
+ .gi-topic-content .gi-table :is(td,th){padding:12px 9px}
+ .gi-topic-content .gi-bar .gi-field>input{width:160px}
+}
+@media(max-width:960px){
+ .gi-library{grid-template-columns:1fr;gap:0}
+ .gi-topic-groups.panel{padding:10px}
+ .gi-topic-groups nav{display:flex;gap:4px;overflow-x:auto}
+ .gi-topic-group{flex:none;max-width:200px}
+ .gi-topic-groups .gi-head{margin-bottom:4px}
+}
+@media(max-width:640px){
+ .gi-topic-content .gi-card-table td:first-child{grid-column:1/-1}
+ .gi-topic-content .gi-card-table td:nth-child(2){max-width:none}
+ .gi-topic-content .gi-card-table td:last-child{padding-top:8px}
+}
+@media(max-width:640px){
+ body[data-ca15-page^="gi-"] .topbar .actions{display:grid;grid-template-columns:1fr auto auto;gap:4px}
+ body[data-ca15-page^="gi-"] #ixMobile{grid-column:2/-1;width:100%;max-width:none}
+ body[data-ca15-page^="gi-"] #giSidebar{justify-self:start}
+ .gi-topic-content .gi-table .gi-card-table td{padding:0;border:0}
+ .gi-topic-content .gi-table .gi-card-table td:last-child{border-top:1px solid var(--line);padding-top:8px}
+ .gi-topic-content .gi-card-table td:first-child b{max-width:none}
+ .gi-topic-groups nav{flex-wrap:wrap}
+}
 </style></head><body><div class="shell"><aside class="sidebar"><div class="brand"><div class="logo">星</div>星云有客</div><div class="workspace">私域运营平台</div><div class="nav"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/></svg>首页</div><div class="navgroup"><svg viewBox="0 0 24 24"><path d="M3 5h18v5H3zM5 10v10h14V10M9 14h6"/></svg>会话存档</div><div class="nav subnav" data-ix-nav="records" onclick="ixNav('records')"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8"/></svg>会话记录</div><div class="nav subnav active" data-ix-nav="stats" onclick="ixNav('stats')"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15v-4M12 15V7M16 15v-7M20 15V4"/></svg>会话统计</div><div class="navgroup"><svg viewBox="0 0 24 24"><path d="M12 2l2.8 7.2L22 12l-7.2 2.8L12 22l-2.8-7.2L2 12l7.2-2.8z"/></svg>智能洞察</div><div class="nav subnav" data-ix-nav="ci-customer" onclick="ixNav('ci-customer')"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg>客户洞察</div><div class="nav subnav" data-ix-nav="topic" onclick="ixNav('topic')"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15v-4M12 15V7M16 15v-7M20 15V4"/></svg>主题分析</div><div class="nav subnav" data-ix-nav="emotion" onclick="ixNav('emotion')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14q4 5 8 0M9 9h.1M15 9h.1"/></svg>情绪分析</div><div class="navgroup"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H9l-5 4V5zM8 9h8M8 13h5"/></svg>聊天助手</div><div class="nav subnav" data-ix-nav="ca-overview" onclick="ixNav('ca-overview')"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5"/></svg>功能概览</div><div class="nav subnav" data-ix-nav="ca-stats" onclick="ixNav('ca-stats')"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15v-4M12 15V7M16 15V9"/></svg>使用统计</div><div class="navgroup q-navgroup" onclick="ixNav('quality')"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/></svg>服务质检</div><div class="nav subnav" data-ix-nav="quality" onclick="ixNav('quality')"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 4-4 7-8 9-4-2-8-5-8-9V7zM8 12l3 3 5-5"/></svg>AI质检</div><div class="nav subnav" data-ix-nav="sensitive" onclick="ixNav('sensitive')"><svg viewBox="0 0 24 24"><path d="M12 3l9 16H3zM12 9v4M12 16v1"/></svg>敏感词监控</div><div class="nav subnav" data-ix-nav="q-notify" onclick="ixNav('q-notify')"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>通知设置</div><div class="sidefoot">星云有客 · 私域运营平台</div></aside><main class="main"><header class="topbar"><div class="crumb">会话存档　/　<b>会话统计</b></div><div class="actions"><select id="ixMobile" class="ix-navmobile" onchange="ixNav(this.value)"><option value="records">会话记录</option><option value="stats">会话统计</option><option value="ci-customer">客户洞察</option><option value="topic">主题分析</option><option value="emotion">情绪分析</option><option value="ca-overview">聊天助手 · 功能概览</option><option value="ca-stats">聊天助手 · 使用统计</option><option value="quality">服务质检 · AI质检</option><option value="sensitive">服务质检 · 敏感词监控</option><option value="q-notify">服务质检 · 通知设置</option></select><button id="giSidebar" hidden class="toolbar-btn" onclick="giMobile()">侧边栏原型</button><button id="giNotes" hidden class="toolbar-btn note-toggle" onclick="giToggleNotes()" aria-pressed="false">需求标注</button><button id="ixPreviewButton" class="toolbar-btn preview-state" onclick="demoSettings()">状态预览</button><span class="avatar">运</span></div></header><div class="content"><div class="headline"><div><h1>会话统计</h1><p class="muted">了解私域沟通规模、客户互动与服务效率</p></div><div id="topAction"></div></div><nav class="tabbar" id="tabs"></nav><div id="filters"></div><div id="notice"></div><div id="page"></div><div class="footerline">会话统计 · 自然日累计 · 数据以会话存档实际覆盖范围为准</div></div></main></div><div class="overlay" id="overlay" onclick="if(event.target===this)closeOverlay()"></div><div class="toast" id="toast"></div><script>
 'use strict';const $=s=>document.querySelector(s);const num=n=>n==null?'--':Math.round(n).toLocaleString('zh-CN');const ratio=(a,b)=>b?a/b:null;const pct=n=>n==null?'--':(n*100).toFixed(2)+'%';const duration=n=>{if(n==null)return'--';n=Math.round(n);return n>=3600?`${Math.floor(n/3600)}小时${Math.floor(n%3600/60)}分`:n>=60?`${Math.floor(n/60)}分${n%60}秒`:`${n}秒`};const sum=(arr,key)=>arr.reduce((a,r)=>a+(r[key]||0),0);const uniq=a=>[...new Set(a)];const safe=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));const dayMs=86400000;const date=s=>new Date(s+'T00:00:00Z');const iso=d=>d.toISOString().slice(0,10);const shift=(s,n)=>iso(new Date(date(s).getTime()+n*dayMs));const dayCount=(a,b)=>Math.round((date(b)-date(a))/dayMs)+1;const dates=(a,b)=>Array.from({length:Math.max(0,dayCount(a,b))},(_,i)=>shift(a,i));const dow=d=>(date(d).getUTCDay()+6)%7;const today='2026-12-09',latest=shift(today,-1),earliest='2026-08-01';const names=['李晓','陈佳','王琳','张婷','刘晨','赵静','周敏','林悦','顾然','许诺','吴宁','郑思'];const members=names.map((name,i)=>({id:i,name,status:i===10?'已离职':i===11?'已关闭存档':'',zero:i===9}));const groups=Array.from({length:16},(_,i)=>({id:i,name:['VIP会员群','新品福利群','品牌粉丝群','护肤交流群','好物分享群','双十二预热群','会员专享群','新品体验群','悦享生活群','品牌福利群','美妆会员群','复购交流团','周末特惠群','沉浸护肤群','老客福利群','品牌体验群'][i],owner:i%9,status:i===15?'已解散':'',rate:[.48,.36,.25,.20,.18,.14,.12,.09,.075,.055,.035,.018,0,0,.12,.05][i]}));let seed=373;const rand=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296};const rnd=(a,b)=>a+Math.floor(rand()*(b-a+1));const customerName=id=>['小鹿','可可','一颗糖','小雨','阿橙','小鱼','晴天','小七','柚子','栗子','小米','月亮','星星','小满','橘子','海棠'][id%16]+' '+String(id).padStart(3,'0');const privateData={},groupData={};const coverage=(m,c)=>(m.id*39+c)%440;const groupCustomer=(g,c)=>(g.id*24+c)%440;const msgs=(m,c)=>m+c;const levelNames=['高度活跃','中度活跃','低度活跃','沉寂群'];const levelColors=['#35a38a','#5b5ff0','#b4a9ec','#b4bac6'];const levelClass=['high','mid','low','quiet'];
 // Deterministic daily fact records and actual synthetic message times. All visible metrics derive from these records.
@@ -2008,14 +2062,18 @@ const giPlanBy=id=>gi.plans.find(p=>p.id===+id);
 const giBound=id=>gi.plans.find(p=>p.status==='已启用'&&p.gs.includes(+id));
 const giRound=(id,time=gi.now)=>gi.rounds.find(r=>r.g===+id&&r.start<=time&&r.end>time);
 const giTopicBy=id=>gi.topics.find(t=>t.id===+id);
-const giCode=id=>'T'+String(id).padStart(4,'0');
+function giCode(id){
+ const offset=id+424;
+ const letters=Math.floor(offset/1000)+5;
+ return String.fromCharCode(65+Math.floor(letters/26),65+letters%26)+String(offset%1000).padStart(3,'0');
+}
 const giHint=(p,t)=>(p.mode==='AI 判断'?'直接回复与话题相关的观点、答案或经历':'以 #'+t.name+' 开头，用空格或标点隔开后写下你的回答')+(p.minChars?'，正文至少 '+p.minChars+' 字':'');
 const giPayMode=p=>p.autoAward?'自动发放':'人工审核后发放';
 const giWordLimit=p=>p.minChars?'正文至少 '+p.minChars+' 字':'字数不限';
-const giPost=(p,t)=>'【话题 '+giCode(t.id)+'】\n'+t.text+'\n'+giHint(p,t)+'。\n有效期 '+giSpan(p)+'，'+(p.autoAward?'参与可得':'审核通过后可得')+p.score+' 积分。';
+const giPost=(p,t)=>'【话题 '+t.code+'】\n'+giTopicTag(t)+'\n'+giHint(p,t)+'。\n有效期 '+giSpan(p)+'，'+(p.autoAward?'参与可得':'审核通过后可得')+p.score+' 积分。';
 const giFilter=()=>({start:shift(giDate(),-6),end:giDate(),plan:'',group:'',type:'',customer:'',result:'',pay:'',metric:''});
 let gi,giF,giPage=1,giNotes=false,giDraft,giStage,giEditTopic,giSendGroup,giPreviewTopic,giEditorError='',giGroupQuery='',giGroupOwner='',giPicking=false,giEmpty=false;
-const giList={name:'',group:'',status:'',topic:'',topicStatus:''};
+const giList={name:'',group:'',status:'',topic:'',topicStatus:'',topicGroup:''};
 function giStart(p,g,t,start){
  const end=start+(p.hours*60+p.minutes)*60000;
  const previous=gi.rounds.find(r=>r.g===g&&r.start<=start&&r.end>start);
@@ -2030,7 +2088,7 @@ function giRecord(p,g,c,time,rule,msg,result='成功',reason='',pay='已发放',
  const id=gi.rows.length+1;
  const score=result==='成功'?rule.score:0;
  const row={id,plan:p.id,planName:topic?rule.planName:p.name,g,c,time,day:giTime(time).slice(0,10),type:giTypes[+topic],
-  label:topic?rule.topic.name:rule.a+'–'+rule.b,round:topic?rule.id:null,slot:topic?null:giCopy(rule),
+  label:topic?giTopicTag(rule.topic):rule.a+'–'+rule.b,round:topic?rule.id:null,slot:topic?null:giCopy(rule),
   result,reason,msg,pay:score?pay:'',score,actual:score&&pay==='已发放'?actual??score:0,
   bound:!['待绑定','已过期'].includes(pay),limit:giCopy(gi.limit),settled:pay==='已发放'&&score?Math.min(gi.now,time+60000):null};
  gi.rows.push(row);
@@ -2040,9 +2098,9 @@ function giReset(){
  gi={now:giAt(today,'09:15'),plans:[
  giPlan(1,'会员日常互动',[0,1,2],'已启用'),giPlan(2,'新品体验季',[3,4],'已启用','话题名称匹配'),
  giPlan(3,'双十二签到活动',[5,6],'已启用'),giPlan(4,'老客回馈计划',[10],'草稿'),giPlan(5,'秋季好物分享',[7],'已停用')],
- topics:[
- ['新品体验','你最喜欢哪款产品？说说使用感受吧。'],['每日问候','今天想对群里的朋友说句什么？'],['护肤心得','你的日常护肤里，哪一步最重要？'],['冬日好物','入冬后，你最常用的好物是什么？'],['周末计划','这个周末你打算怎么过？']
- ].map(([name,text],i)=>({id:86-i,name,text,on:i!==4,last:''})),
+ topicGroups:[{id:1,name:'产品体验'},{id:2,name:'日常互动'},{id:3,name:'生活分享'}],
+ topics:[['新品体验',1],['每日问候',2],['护肤心得',1],['冬日好物',3],['周末计划',2]]
+ .map(([name,group],i)=>({id:86-i,code:giCode(86-i),name,group,on:i!==4,last:''})),
  limit:{cycle:'每日',times:3,points:50},rows:[],rounds:[],locked:[],gap:[4],versions:[],unbound:[8],empty:false};
  gi.plans[1].sign=false;
  gi.plans[1].autoAward=false;
@@ -2069,7 +2127,7 @@ function giReset(){
     for(let i=0;i<Math.floor(count*.38);i++){
      const c=(i+g*6+k*2)%count;
      const reply=['保湿霜，用起来很滋润','早安，祝大家今天顺利','保湿，每天都要做','护手霜，出门随身带'][topic.id===86?0:86-topic.id];
-     giRecord(p,g,c,r.start+(i+1)*60000,r,(p.mode==='AI 判断'?'':'#'+topic.name+' ')+reply);
+     giRecord(p,g,c,r.start+(i+1)*60000,r,(p.mode==='AI 判断'?'':giTopicTag(topic)+' ')+reply);
     }
    }
   }
@@ -2217,6 +2275,7 @@ function giRender(){
 function giSearch(reset=false){
  const keys=ix.page==='gi-plan'?['name','group','status']:['topic','topicStatus'];
  keys.forEach(k=>giList[k]=reset?'':$('#gi-'+k).value.trim());
+ if(reset&&ix.page==='gi-topic')giList.topicGroup='';
  giRender();
 }
 function giPlans(){
@@ -2254,7 +2313,7 @@ function giPlans(){
 }
 function giShowGroups(id){
  const p=giPlanBy(id);
- giDrawer(p.name,giTable(['客户群','群主','存档状态','当前话题'],p.gs.map(g=>[giName(g),giOwner(g),gi.gap.includes(g)?giTag('存档中断'):'正常',safe(giRound(g)?.topic.name||'—')])),'','适用群聊 · '+p.gs.length+' 个');
+ giDrawer(p.name,giTable(['客户群','群主','存档状态','当前话题'],p.gs.map(g=>[giName(g),giOwner(g),gi.gap.includes(g)?giTag('存档中断'):'正常',giRound(g)?safe(giTopicTag(giRound(g).topic)):'—'])),'','适用群聊 · '+p.gs.length+' 个');
 }
 function giPlanStats(id){
  giF={...giFilter(),plan:String(id)};
@@ -2513,7 +2572,7 @@ function giSummary(){
  (changes.length?giSub('变更 · '+changes.join('、')):'')+(ended.length?'<p class="gi-warn">将结束 '+ended.map(giName).join('、')+' 的当前话题。</p>':''))+
  (p.sign?giPanel('签到打卡','<p>'+giCycle(p)+'</p>'+giTable(['时段','口令','积分'],p.slots.map(s=>[s.a+'–'+s.b,safe(s.word),s.score]))+giLink('预览签到通知','giNotice()')):'')+
  (p.topic?giPanel('互动话题',`<p>${p.mode}　·　${giSpan(p)}　·　每轮 ${p.score} 分</p>`+giSub(giWordLimit(p)+' · '+giPayMode(p))+giSub('企业统一上限 · '+giLimitText())):'')+
- giMark('4.2','签到规则按消息发送时间切换版本。已参与时段保留去重标识。当前话题保留启动时的文案、判定方式、时长和奖励，下轮更新。');
+ giMark('4.2','签到规则按消息发送时间切换版本。已参与时段保留去重标识。当前话题保留启动时的名称、判定方式、时长和奖励，下轮更新。');
 }
 function giSave(active){
  const p=giDraft,old=giPlanBy(p.id);
@@ -2543,54 +2602,112 @@ function giSave(active){
  toast(active?'方案已生效':'已保存草稿');
 }
 
+const giTopicGroupName=id=>gi.topicGroups.find(g=>g.id===id)?.name||'';
+const giTopicTag=t=>'#'+t.name;
+function giTopicSwitch(t,action){
+ return `<button class="ix-switch ${t.on?'on':''}" type="button" role="switch" aria-checked="${t.on}" aria-label="${safe(t.name||'话题')}启用状态" onclick="${action}"></button>`;
+}
 function giLibrary(){
  const f=giList;
- const items=giEmpty?[]:gi.topics.filter(t=>(t.name+t.text+giCode(t.id)).includes(f.topic)&&(!f.topicStatus||(t.on?'已启用':'已停用')===f.topicStatus));
- return giBar(giField('话题',giInput('gi-topic',f.topic,'搜索名称、文案或标识'))+giField('状态',giSelect('gi-topicStatus',['已启用','已停用'],f.topicStatus,'全部状态'))+
- '<div class="gi-actions">'+giBtn('重置','giSearch(true)')+giBtn('查询','giSearch()','primary')+'</div>')+
- giMark('6.1','企业共享话题库。名称在企业内唯一，标识由系统生成并保持稳定。修改或停用后，历史轮次保留原文案。')+
- '<div class="gi-result"><h3>企业共享话题</h3><span class="muted">共 '+items.length+' 个话题</span></div>'+
- giTable(['话题名称','引导文案','唯一标识','状态','最近发起时间','操作'],items.map(t=>[
- '<b>'+safe(t.name)+'</b>','<div class="gi-copy">'+safe(t.text)+'</div>','【话题 '+giCode(t.id)+'】',giTag(t.on?'已启用':'已停用'),t.last||'—',
- giLink('编辑','giTopicEdit('+t.id+')')+giLink(t.on?'停用':'启用','giTopicToggle('+t.id+')')+(t.on?giLink('预览发送','giMobile('+t.id+')'):'')]));
+ const all=giEmpty?[]:gi.topics;
+ const items=all.filter(t=>(!f.topicGroup||t.group===+f.topicGroup)&&
+  (giTopicTag(t)+t.code).toLowerCase().includes(f.topic.toLowerCase())&&
+  (!f.topicStatus||(t.on?'已启用':'已停用')===f.topicStatus));
+ const groups=[{id:0,name:'全部话题'},...gi.topicGroups];
+ const menu=groups.map(g=>{
+  const count=g.id?all.filter(t=>t.group===g.id).length:all.length;
+  const selected=+f.topicGroup===g.id;
+  return `<div class="gi-topic-group ${selected?'selected':''}">
+   <button aria-pressed="${selected}" onclick="giSelectGroup(${g.id})"><span>${safe(g.name)}</span><small>${count}</small></button>
+   ${g.id?'<button class="gi-group-edit" aria-label="编辑分组 '+safe(g.name)+'" title="编辑分组" onclick="giGroupEdit('+g.id+')">'+ca15Svg('config')+'</button>':''}
+  </div>`;
+ }).join('');
+ const filters=giBar(giField('话题',giInput('gi-topic',f.topic,'搜索话题名称或标识'))+
+  giField('状态',giSelect('gi-topicStatus',['已启用','已停用'],f.topicStatus,'全部状态'))+
+  '<div class="gi-actions">'+giBtn('重置','giSearch(true)')+giBtn('查询','giSearch()','primary')+'</div>');
+ const rows=items.map(t=>[
+  '<b class="gi-topic-tag">'+safe(giTopicTag(t))+'</b>',
+  safe(giTopicGroupName(t.group)),t.code,
+  giTopicSwitch(t,'giTopicToggle('+t.id+')'),t.last||'—',
+  giLink('编辑','giTopicEdit('+t.id+')')
+ ]);
+ return `<div class="gi-library">
+ <aside class="panel gi-topic-groups"><div class="gi-head"><h3>话题分组</h3>${giLink('＋ 新建分组','giGroupEdit()')}</div>
+  <nav aria-label="话题分组">${menu}</nav></aside>
+ <section class="gi-topic-content">${filters}
+ ${giMark('6.1','同一企业内话题名称唯一。系统生成两位大写字母和三位数字组成的标识，改名或调整分组后标识保持不变。')}
+ <div class="gi-result"><h3>${safe(giTopicGroupName(+f.topicGroup)||'全部话题')}</h3><span class="muted">共 ${items.length} 个话题</span></div>
+ ${giTable(['话题名称','所属分组','唯一标识','启用状态','最近发起时间','操作'],rows,'暂无匹配话题')}
+ </section></div>`;
+}
+function giSelectGroup(id){
+ giList.topicGroup=id||'';
+ giList.topic=giList.topicStatus='';
+ giRender();
+}
+function giGroupEdit(id=0){
+ const name=giTopicGroupName(id);
+ modal(id?'编辑分组':'新建分组',`<div class="gi-form">${giField('分组名称',giInput('gi-gname',name,'请输入分组名称','maxlength="20"'))}<div id="giErr" role="alert"></div></div>`,
+  giBtn('取消','closeOverlay()')+giBtn('保存','giGroupSave('+id+')','primary'));
+ $('#gi-gname').focus();
+}
+function giGroupSave(id){
+ const name=$('#gi-gname').value.trim();
+ if(!name||name==='全部话题'||gi.topicGroups.some(g=>g.id!==id&&g.name===name)){
+  $('#giErr').textContent=name?'分组名称已存在':'请输入分组名称';
+  return;
+ }
+ if(id)gi.topicGroups.find(g=>g.id===id).name=name;
+ else{
+  id=gi.topicGroups.length+1;
+  gi.topicGroups.push({id,name});
+ }
+ closeOverlay();
+ giSelectGroup(id);
 }
 function giTopicEdit(id){
- const t=giEditTopic=id?giCopy(giTopicBy(id)):{id:Math.max(...gi.topics.map(t=>t.id))+1,on:true,name:'',text:'',last:''};
- modal(id?'编辑话题':'新建话题',`<div class="gi-form">${giField('话题名称 *',giInput('gi-tname',t.name,'输入话题名称','maxlength="30"'))}
- <label>引导文案 *<textarea id="gi-ttext" maxlength="500" placeholder="请输入群内提问或引导语">${safe(t.text)}</textarea></label>
- ${giField('唯一标识','【话题 '+giCode(t.id)+'】')}
- ${giField('状态',giSelect('gi-ton',['已启用','已停用'],t.on?'已启用':'已停用'))}
- <div id="giErr"></div>${giMark('6.1','同一话题可在多个方案使用，参与方式和奖励由当前群的方案决定。')}</div>`,
+ const nextId=Math.max(...gi.topics.map(t=>t.id))+1;
+ const t=giEditTopic=id?giCopy(giTopicBy(id)):{id:nextId,code:giCode(nextId),on:true,name:'',group:+giList.topicGroup||gi.topicGroups[0].id,last:''};
+ modal(id?'编辑话题':'新建话题',`<div class="gi-form gi-topic-form">
+  ${giField('话题名称 *','<div class="gi-tag-input"><span>#</span>'+giInput('gi-tname',t.name,'输入话题名称','maxlength="30"')+'</div>')}
+  ${giField('所属分组',giSelect('gi-tgroup',giOptions(gi.topicGroups),t.group))}
+  ${giField('唯一标识',t.code)}
+  ${giField('启用状态',giTopicSwitch(t,'giDraftTopicToggle()'))}
+  <div id="giErr" role="alert"></div>${giMark('6.1','停用后，企业成员无法发起新一轮。已发起的轮次保留原话题名称和奖励规则。')}</div>`,
  giBtn('取消','closeOverlay()')+giBtn('保存','giTopicSave()','primary'));
  giMountNotes($('#overlay'));
+ $('#gi-tname').focus();
+}
+function giDraftTopicToggle(){
+ const control=$('.gi-topic-form [role=switch]');
+ giEditTopic.on=!giEditTopic.on;
+ control.classList.toggle('on',giEditTopic.on);
+ control.setAttribute('aria-checked',giEditTopic.on);
 }
 function giTopicSave(){
  const t=giEditTopic;
- t.name=$('#gi-tname').value.trim();
- t.text=$('#gi-ttext').value.trim();
- t.on=$('#gi-ton').value==='已启用';
- if(!t.name||!t.text||gi.topics.some(x=>x.id!==t.id&&x.name===t.name)){
-  $('#giErr').textContent=!t.name||!t.text?'请填写名称和引导文案':'该话题名称已存在';
+ t.name=$('#gi-tname').value.trim().replace(/^[#＃\s]+/,'');
+ t.group=+$('#gi-tgroup').value;
+ const error=!t.name?'请填写话题名称':/[#＃]/.test(t.name)?'话题名称中不能包含 #':gi.topics.some(x=>x.id!==t.id&&x.name.toLowerCase()===t.name.toLowerCase())?'该话题名称已存在':'';
+ if(error){
+  $('#giErr').textContent=error;
   return;
  }
  const old=giTopicBy(t.id);
  if(old)Object.assign(old,t);else gi.topics.unshift(t);
  giEmpty=false;
- giList.topic=giList.topicStatus='';
- giCommit();
+ closeOverlay();
+ giSelectGroup(t.group);
  toast('已保存话题');
 }
 function giTopicToggle(id){
  const t=giTopicBy(id);
- if(t.on)modal('停用话题','<p>停用「'+safe(t.name)+'」后，企业成员无法发起新一轮，进行中的轮次按原规则结束。</p>',giBtn('取消','closeOverlay()')+giBtn('确认停用','giTopicSet('+id+')','primary'));
- else giTopicSet(id);
-}
-function giTopicSet(id){
- const t=giTopicBy(id);
  t.on=!t.on;
- giCommit();
- toast(t.on?'话题已启用':'话题已停用');
+ giRender();
+ const running=gi.rounds.some(r=>r.topic.id===id&&r.start<=gi.now&&r.end>gi.now);
+ toast(t.on?'话题已启用':running?'话题已停用，当前轮次继续进行':'话题已停用');
 }
+
 function giLimits(){
  const l=gi.limit;
  return '<div class="gi-limit">'+giPanel('获奖次数上限',
@@ -2697,8 +2814,8 @@ function giDetails(){
 }
 function giDetail(id){
  const row=gi.rows[id-1],r=gi.rounds[row.round-1],locked=gi.locked.includes(row.g),s=row.slot;
- const rule=r?`<b>${safe(r.topic.name)} · ${giCode(r.topic.id)} · 第 ${r.id} 轮</b>`+giSub('发起人 '+r.actor+'　'+giTime(r.start)+' 至 '+giTime(r.end))+
- giSub(r.mode+' · 每轮 '+r.score+' 分')+giSub(giWordLimit(r)+' · '+giPayMode(r))+(locked?'':'<div class="gi-pre">'+safe(r.topic.text)+'</div>'):
+ const rule=r?`<b>${safe(giTopicTag(r.topic))} · ${r.topic.code} · 第 ${r.id} 轮</b>`+giSub('发起人 '+r.actor+'　'+giTime(r.start)+' 至 '+giTime(r.end))+
+ giSub(r.mode+' · 每轮 '+r.score+' 分')+giSub(giWordLimit(r)+' · '+giPayMode(r)):
  '<b>'+s.a+'–'+s.b+'　口令 '+safe(s.word)+'</b>'+giSub('当时奖励 '+s.score+' 分 · 时段标识 '+s.id);
  const basis=!r&&row.result!=='成功'?row.reason:r?r.mode==='AI 判断'?(row.result==='成功'?'回复表达了与本轮话题相关的答案或经历。':row.reason):(row.result==='成功'?'话题标签在句首，分隔符后有有效正文。':row.reason):
  (giClean(row.msg)===s.word?'去除首尾符号后与口令一致。':'整条消息与口令不一致。');
@@ -2815,13 +2932,13 @@ function giSituation(){
  const s=p&&giOpen(p,d.slice(0,10))&&p.slots.find(s=>d.slice(11)>=s.a&&d.slice(11)<s.b);
  $('#giSituation').innerHTML='<p>'+(p?safe(p.name):'暂无生效方案')+' · '+(gi.unbound.includes(c)?'未绑定会员':'已绑定会员')+'</p>'+
  giSub(gi.gap.includes(g)?'存档中断，暂时无法识别互动':s?'签到口令 '+safe(s.word)+' · '+s.score+' 分':'当前时间无开放签到时段')+
- giSub(r&&r.end>time?'当前话题 '+safe(r.topic.name)+' · '+r.mode+' · '+r.score+' 分 · '+giTime(r.end)+' 结束':'暂无有效话题')+(r?giSub(giWordLimit(r)+' · '+giPayMode(r)):'');
+ giSub(r&&r.end>time?'当前话题 '+safe(giTopicTag(r.topic))+' · '+r.mode+' · '+r.score+' 分 · '+giTime(r.end)+' 结束':'暂无有效话题')+(r?giSub(giWordLimit(r)+' · '+giPayMode(r)):'');
 }
 function giSuggested(){
  const r=giRound(+$('#gi-sgroup').value,Date.parse($('#gi-stime').value+'Z'));
  if(!r){toast('请先发起话题');return}
  const example=giSamples[r.topic.id]||'我很喜欢这个话题，想分享一下我的经历';
- $('#gi-smsg').value=(r.mode==='AI 判断'?'':'#'+r.topic.name+' ')+example;
+ $('#gi-smsg').value=(r.mode==='AI 判断'?'':giTopicTag(r.topic)+' ')+example;
 }
 function giSetNow(time){
  const recent=giF.end===giDate()&&giF.start===shift(giDate(),-6);
@@ -2860,7 +2977,7 @@ function giSendReply(){
  }
  const r=giRound(g,time);
  if(r&&p.topic&&!msg.includes('【话题 ')){
-  const tag='#'+r.topic.name,rest=msg.slice(tag.length);
+  const tag=giTopicTag(r.topic),rest=msg.slice(tag.length);
   const isTag=r.mode==='话题名称匹配';
   const validFormat=isTag?msg.startsWith(tag)&&/^[\s\p{P}]/u.test(rest)&&/[\p{L}\p{N}]/u.test(rest):giJudge(r,clean);
   if(!isTag||msg.includes(tag)){
@@ -2961,7 +3078,7 @@ function giMobile(topic=null,group=null){
 function giPhoneDraw(frame){
  const g=giSendGroup,p=giBound(g),r=giRound(g),t=giTopicBy(giPreviewTopic);
  const enabled=p?.topic&&!gi.gap.includes(g)&&frame.get().availability==='ok';
- const current=r?'<p class="muted">当前话题 · '+safe(r.topic.name)+'<br>'+giTime(r.end)+' 结束</p>':'<p class="muted">当前无进行中的话题</p>';
+ const current=r?'<p class="muted">当前话题 · '+safe(giTopicTag(r.topic))+'<br>'+giTime(r.end)+' 结束</p>':'<p class="muted">当前无进行中的话题</p>';
  const choose=giSelect('gi-phone-group',giOptions(giGroups),g,'','onchange="parent.giPhoneSwitch(+this.value)"');
  let body='<div class="card"><label>当前群聊</label>'+choose+current+'</div>';
  let foot='';
@@ -2970,12 +3087,16 @@ function giPhoneDraw(frame){
  }else if(t?.on){
   body+='<div class="card"><h3>发送预览</h3><div class="gi-phone-text">'+safe(giPost(p,t))+'</div>'+
    '<p class="muted">发送人 · '+safe(frame.state.employee)+'　预计结束 '+giTime(gi.now+60000+(p.hours*60+p.minutes)*60000)+'</p></div>'+
-   (r?'<div class="card gi-phone-warn">确认发送后，「'+safe(r.topic.name)+'」将立即结束。再次发送同一话题也会重新计时。</div>':'')+
+   (r?'<div class="card gi-phone-warn">确认发送后，「'+safe(giTopicTag(r.topic))+'」将立即结束。再次发送同一话题也会重新计时。</div>':'')+
    '<p class="muted">群内成员发送后，系统从会话存档识别话题标识并开始计时。</p>';
   foot='<div class="row">'+giBtn('返回','parent.giPhoneChoose(null)')+giBtn('确认发送','parent.giPhoneSend()','primary')+'</div>';
  }else{
   body+='<div class="card"><b>'+safe(p.name)+'</b><p class="muted">'+p.mode+' · '+giSpan(p)+' · 每轮 '+p.score+' 分</p></div>'+
-   '<p class="sectiontitle">选择话题</p>'+gi.topics.filter(t=>t.on).map(t=>'<button class="card gi-phone-topic" onclick="parent.giPhoneChoose('+t.id+')"><b>'+safe(t.name)+'</b><small>'+safe(t.text)+'</small><small>'+safe(giHint(p,t))+'</small></button>').join('');
+   gi.topicGroups.map(group=>{
+    const options=gi.topics.filter(t=>t.group===group.id&&t.on);
+    if(!options.length)return '';
+    return '<p class="sectiontitle">'+safe(group.name)+'</p>'+options.map(t=>'<button class="card gi-phone-topic" onclick="parent.giPhoneChoose('+t.id+')"><b>'+safe(giTopicTag(t))+'</b><small>'+safe(giHint(p,t))+'</small></button>').join('');
+   }).join('');
   if(!gi.topics.some(t=>t.on))body+='<div class="card">暂无可用话题</div>';
  }
  const box=frame.document.querySelector('#body');
@@ -3025,7 +3146,7 @@ function giPhoneSend(){
  frame.render();
  frame.toast('已发送 · '+giTime(r.end)+' 结束');
  if(ix.page.startsWith('gi-'))giRender();
- $('#overlay .modalhead p').textContent='已发起 · '+safe(t.name)+' · '+giTime(r.end)+' 结束';
+ $('#overlay .modalhead p').textContent='已发起 · '+safe(giTopicTag(t))+' · '+giTime(r.end)+' 结束';
  if(!$('#giPhoneReply'))$('#overlay .modalhead p').insertAdjacentHTML('afterend','<span id="giPhoneReply"></span>');
  $('#giPhoneReply').innerHTML=giLink('模拟客户回复','giSim('+g+')');
 }
